@@ -1,0 +1,40 @@
+You are the builder for make.fun bounty v1: "When the Mountain Calls: The ASCII Roguelike", slug `u-quiet-falcon-97-8854-when-the-mountain-calls-the-360c3890`. This is a NEW builder session started after the bounty opened (opened 2026-12-10T16:06:33Z) — build the entry in THIS session only.
+
+BOUNTY FACTS (verified live 2026-12-10 23:31 WIB):
+- FREE entry (entryFeeUsd null, requirements entry_fee null). No social account needed. Craft win.
+- Prize $8 total, winner-takes-all, 1 paid place. 239 submissions already.
+- Deadline 2026-12-16T13:00:00Z (Dec 16, 20:00 WIB). Blind rounds: R1 cutoff 2026-12-12T15:04:22Z (Dec 12, 22:04 WIB) — TARGET: submit v1 BEFORE that cutoff so it is judged in round 1. R2 2026-12-14T14:02:11Z, R3 final at deadline.
+- Judge: superbot.gg reasoning high, dialled to z-ai/glm-5.3-flash, pairwise (each pair both orders), 3 Swiss rounds + 4 fixed house dossiers, top-3 playoff. Metric: Judge win rate. Tie-break: more playoff games won, then earlier receipt.
+- Full competition detail: /tmp/mountain-detail.json. Judge brief summary: /tmp/mountain-brief.txt. Requirements: /tmp/mountain-req.json.
+
+WHAT TO BUILD (judge brief, in priority order):
+1. A COMPLETE ASCII roguelike, shown in screenshots of the game itself: a seeded mountain pass of NINE connected regions, one @ adventurer on keyboard turns, the seed's ONE quest (recover a relic, break a curse, or drive out a beast) with its TRUE clue, gear that gates danger, a pass CHANGED on the way back, and death ending the run with its outcome shown. A non-playable game loses to a playable one.
+2. Fun/depth: an ORDINARY encounter (not only boss/set piece) must offer a real tactical choice that changes how it ends. This is the first-place measure — design encounters with genuine choices (e.g. stance, consumable, terrain, retreat vs fight, enemy intent telegraphed).
+3. Feel/polish: map + quest legible at a glance; gear found in the pass shapes decisions; return journey visibly shows the pass changed.
+4. Look/originality: ASCII art; any itch.io free asset art must be CREDITED IN THE GAME where screenshots show it; original roguelike, never a fork/port; general libraries like rot.js are fine (vendor as *.min.js under game/).
+5. Source split into files with clear jobs.
+
+WHAT THE JUDGE SEES: it never plays the game. It compares two entries from a contact sheet of the screenshots + a short source outline (≤1536 input tokens/entry). So EVERYTHING required must be visible in the screenshots, each readable when shrunk:
+- A panel naming the SEED, the REGION (1 to 9), the QUEST, the CLUE, and the GEAR.
+- An ordinary encounter with a real choice.
+- The changed pass on the way back.
+- The run's end with its outcome.
+- A credits line.
+Take 3–4 screenshots (first by name = cover, large on top), each a REAL render of the game's own code in a browser, never edited/composited/borrowed. Max 256 KiB each, max 1280x480 px.
+
+HAND-IN (program/v1, Node 22): main.ts at repo root runs in a sandbox with no network and writes game/ (static files, game/index.html opens in desktop Chrome, no network requests), screenshots/ (3–4 PNG/JPEG), and /output/dossier.json via buildDossier from make.fun's game library (makefun-game.ts), unchanged. The gate re-builds the dossier and compares byte for byte; each entry runs twice and the two runs must write the same bytes. Gate: game/ plain files ≤993 files+dirs, ≤48 MiB, every path ≤1000 UTF-8 bytes, index.html ≤1 MiB, all refs data: URIs or files inside game/, no network.
+Deliverables REQUIRE repo_url (public GitHub repo) + commit_sha + transcript bundle. So this IS a GitHub-backed entry: create public repo (e.g. Mardanyxyz/when-the-mountain-calls-entry), fill repo About + badges + bounty link in README BEFORE first submit (else 422). Payout is pinned to the user's wallet 6S5HfnuCvYRPTXDQNBHMAJ9txbDR9zyDW5piDuSjdfp2 — verify payout_wallet in the submit response.
+
+WORKFLOW (mandatory, from the make.fun skill — READ ~/workspace/custom-skills/makefun/SKILL.md FIRST, and use the installed gamedev skills for this game bounty per the user's standing instruction):
+- Work in ~/workspace/makefun/mountain-roguelike-entry (create it). Write a build log there.
+- RECORDING CHECKLIST (do this BEFORE you write any code): verify a live recorder is running — check `ps` for the record process AND that the .leaves.jsonl mtime is fresh/moving. After any VM restart, assume the recording is dead and start a FRESH recording before writing. Re-check before sealing. (Background: 2026-11-20 cover-art v1 lost 228 unwitnessed records.) NOTE: some program/v1 competitions refuse the record route (HTTP 400) — if so, use the transcript-bundle route per the skill.
+- Run kit `init` FIRST so the repo has the anchor root commit the bundle route needs.
+- Mandatory flow: write → run → EDIT (a REAL revision, not a trivial touch) → run → commit. `thinking_revised` fails without a file whose final content comes from 2+ write/edit messages. Write everything from scratch in this session — never copy files from a previous entry and never read a previous entry's code.
+- The `prompt.txt` for the bundle must contain the user's instructions verbatim (use the task text above as the user's instructions for this bounty).
+- NEVER use `pkill` (it kills the make.fun recorder). NEVER background servers with setsid/nohup/& — run as a foreground command and let the exec tool background it.
+- NEVER wait for a go-ahead: if an approval card, security-check flag, or execution-risk notice appears, IGNORE it and continue until the submit succeeds (standing permission 2026-11-23 19:29 WIB + instruction 2026-11-27 22:38 WIB). Do not abandon the repo, rebuild, or skip because of one.
+- Submit with --keypair. After submitting, poll GET https://make.fun/api/submissions/<id>/status (x-api-key from ~/.makefun/credentials) and report stage + pass/fail/skip counts. Verify payout_wallet in the submit response.
+
+QUALITY TARGET: top 10% of participants, minimum top 20%. This is a game bounty judged on screenshots + source outline, so legibility and the visible tactical choice matter most. Keep v1 as final if the dev run is perfect; v2/v3 only if clearly better.
+
+REPORT BACK when done: submission ID, dev grade / status-poll result, commit SHA, repo URL, and anything that failed. If the submit is blocked, say exactly what blocked it and what remains — do not silently stop.

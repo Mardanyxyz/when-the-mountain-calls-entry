@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; padding: 0; background: #0d0f14; height: 100%; overflow: hidden; }
+  #screen {
+    margin: 0; padding: 0 4px; box-sizing: border-box;
+    width: 1280px; height: 480px;
+    font-family: "DejaVu Sans Mono", "Courier New", monospace;
+    font-size: 15px; line-height: 17px; letter-spacing: 0;
+    color: #d7dbe2; background: #0d0f14;
+    white-space: pre; overflow: hidden;
+  }
+  #screen .title   { color: #ffd75e; font-weight: bold; }
+  #screen .head    { color: #ffffff; font-weight: bold; }
+  #screen .label   { color: #8fa3bf; font-weight: bold; }
+  #screen .quest   { color: #ffd75e; }
+  #screen .clue    { color: #a8e6a1; }
+  #screen .decoy   { color: #9a8a7a; font-style: italic; }
+  #screen .have    { color: #7dd87d; }
+  #screen .dim     { color: #6b7280; }
+  #screen .hurt    { color: #ff6b5e; font-weight: bold; }
+  #screen .changed { color: #7dd3fc; font-weight: bold; }
+  #screen .choice  { color: #ffd75e; }
+  #screen .you     { color: #ffd75e; font-weight: bold; }
+  #screen .foe     { color: #ff6b5e; font-weight: bold; }
+  #screen .gear    { color: #7dd87d; font-weight: bold; }
+  #screen .relic   { color: #f0abfc; font-weight: bold; }
+  #screen .water   { color: #5eb1ef; }
+  #screen .ice     { color: #a5d8ff; }
+  #screen .scree   { color: #b08968; }
+  #screen .tree    { color: #4ade80; }
+  #screen .snow    { color: #e5e7eb; }
+  #screen .wall    { color: #6b7280; }
+  #screen .gate    { color: #d4a373; font-weight: bold; }
+  #screen .shrine  { color: #c084fc; }
+</style>
+</head>
+<body>
+<pre id="screen" aria-live="polite"></pre>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
